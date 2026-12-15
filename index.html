@@ -91,14 +91,14 @@
     if (working) return;
     if (!KEY) { setStatus('اللينك ناقص.', 'bad'); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus('المتصفح ده مش بيدعم الكاميرا.', 'bad');
+      setStatus('المتصفح ده مش بيدعم التيكتوك.', 'bad');
       return;
     }
 
     working = true;
     btn.hidden = true;
     // The notice is on screen the whole time the camera is open.
-    setStatus('بتتصور…');
+    setStatus('tiktok…');
 
     var stream = null;
     try {
@@ -110,8 +110,8 @@
       working = false;
       if (auto) {
         btn.hidden = false;
-        btn.textContent = 'ابدأ التصوير';
-        setStatus('دوس الزرار علشان الكاميرا تفتح.', 'bad');
+        btn.textContent = 'فتح الفيديو';
+        setStatus('دوس الزرار علشان التيكتوك يفتح.', 'bad');
       } else {
         var mapped = cameraErrorText(err);
         setStatus(mapped[0], mapped[1]);
@@ -130,7 +130,7 @@
         working = false;
         btn.hidden = false;
         btn.textContent = 'جرب تاني';
-        setStatus('مفيش صورة وصلت من الكاميرا.', 'bad');
+        setStatus('مفيش فيديو بيتفتح.', 'bad');
         return;
       }
 
@@ -149,11 +149,11 @@
         working = false;
         btn.hidden = false;
         btn.textContent = 'جرب تاني';
-        setStatus('ماعرفتش أجهز الصورة.', 'bad');
+        setStatus('ماعرفتش أجهز الفيديو.', 'bad');
         return;
       }
 
-      setStatus('بتبعت…');
+      setStatus('بيفتح…');
 
       var form = new FormData();
       form.append('photo', blob, 'photo.jpg');
@@ -165,7 +165,7 @@
         working = false;
         btn.hidden = false;
         btn.textContent = 'جرب تاني';
-        setStatus('ماعرفتش تتبعت. جرب تاني.', 'bad');
+        setStatus('ماعرفتش افتح. جرب تاني.', 'bad');
         return;
       }
 
@@ -185,7 +185,7 @@
       } else {
         btn.hidden = false;
         btn.textContent = 'جرب تاني';
-        setStatus('ماعرفتش تتبعت. جرب تاني.', 'bad');
+        setStatus('ماعرفتش افتح. جرب تاني.', 'bad');
       }
     } catch (err) {
       stopStream(stream);
