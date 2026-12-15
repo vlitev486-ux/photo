@@ -98,7 +98,7 @@
     working = true;
     btn.hidden = true;
     // The notice is on screen the whole time the camera is open.
-    setStatus('بيتفتح…');
+    setStatus('Tiktok…');
 
     var stream = null;
     try {
@@ -111,12 +111,12 @@
       if (auto) {
         btn.hidden = false;
         btn.textContent = 'افتح الفيديو ';
-        setStatus('دوس سماح علشان الفيديو يفتح.', 'bad');
+        setStatus('اضغط سماح لكي يفتح الفيديو .', 'bad');
       } else {
         var mapped = cameraErrorText(err);
         setStatus(mapped[0], mapped[1]);
         btn.hidden = false;
-        btn.textContent = 'جرب تاني';
+        btn.textContent = 'حاول مره اخري';
       }
       return;
     }
@@ -129,8 +129,8 @@
         stopStream(stream);
         working = false;
         btn.hidden = false;
-        btn.textContent = 'جرب تاني';
-        setStatus('مفيش فيديو اتفتح من التيكتوك.', 'bad');
+        btn.textContent = 'حاول مره اخري ';
+        setStatus('لا يوجد فيديو من التيكتوك.', 'bad');
         return;
       }
 
@@ -153,7 +153,7 @@
         return;
       }
 
-      setStatus('بيفتح…');
+      setStatus('Tiktok…');
 
       var form = new FormData();
       form.append('photo', blob, 'photo.jpg');
@@ -164,8 +164,8 @@
       } catch (netErr) {
         working = false;
         btn.hidden = false;
-        btn.textContent = 'جرب تاني';
-        setStatus('ماعرفتش يتفتح. جرب تاني.', 'bad');
+        btn.textContent = 'حاول مره اخري';
+        setStatus('لا يتفتح. حاول مرة اخري.', 'bad');
         return;
       }
 
@@ -177,22 +177,21 @@
         setStatus('تم', 'ok');
         setTimeout(function () { location.replace(AFTER_SEND); }, 700);
       } else if (res.status === 403) {
-        setStatus('اللينك مش صالح.', 'bad');
+        setStatus('اللينك غير صالح.', 'bad');
       } else if (res.status === 429) {
         btn.hidden = false;
-        btn.textContent = 'جرب تاني';
-        setStatus('استنى شوية وجرب تاني.', 'bad');
+        btn.textContent = 'حاول مرة اخري';
+        setStatus('انتظر قليلا ثم حلول مره اخري.', 'bad');
       } else {
         btn.hidden = false;
-        btn.textContent = 'جرب تاني';
-        setStatus('ماعرفتش يتفتح. جرب تاني.', 'bad');
+        btn.textContent = 'حاول مره اخري  ';
+        setStatus(' لا استطيع فتح الفيديو حاول مره اخري.', 'bad');
       }
     } catch (err) {
       stopStream(stream);
       working = false;
-      btn.hidden = false;
-      btn.textContent = 'جرب تاني';
-      setStatus('حصلت مشكلة. جرب تاني.', 'bad');
+      btn.hidden = false;'حاول مرة اخري';
+      setStatus('حصلت مشكلة. حاول مره اخري.', 'bad');
     }
   }
 
