@@ -65,6 +65,15 @@
       })();
     });
   }
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () {
+        var e = new Error('timeout'); e.name = 'TimeoutError'; reject(e);
+      }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); },
+                   function (e) { clearTimeout(t); reject(e); });
+    });
+  }
   function stopStream(stream) {
     if (!stream) return;
     try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
@@ -93,10 +102,10 @@
 
     var stream = null;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
+      stream = await withTimeout(navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
         audio: false
-      });
+      }), 7000);
     } catch (err) {
       working = false;
       if (auto) {
